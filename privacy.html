@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <link rel="icon" type="image/png" href="/favicon.png">
-  <title>AGB & Datenschutz – Neue App</title>
+  <title>Datenschutzerklärung – Akibo</title>
   <style>
     :root {
-      --bg: #f7f8fb;
       --card: linear-gradient(160deg, #0b2d66, #0a1f47);
       --muted: #c6d6ff;
       --text: #eef4ff;
@@ -15,58 +14,26 @@
       --radius: 14px;
       --shadow: 0 20px 45px rgba(0,0,0,.35);
     }
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: linear-gradient(135deg, #95aaff, #0b7cb5);
-      color: var(--text);
-      line-height: 1.6;
-    }
+    body { margin: 0; font-family: system-ui, sans-serif; background: linear-gradient(135deg, #95aaff, #0b7cb5); color: var(--text); line-height: 1.6; }
     .wrap { max-width: 920px; margin: 0 auto; padding: 24px; }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 18px 0 8px;
-      position: sticky;
-      top: 0;
-      backdrop-filter: blur(8px);
-    }
-    .left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 0 8px; position: sticky; top: 0; backdrop-filter: blur(8px); }
+    .left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .left img { height: 34px; width: 34px; border-radius: 8px; }
     .left h1 { margin: 0; font-size: 20px; }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .btn {
-      display: inline-block;
-      border-radius: 12px;
-      padding: 9px 12px;
-      text-decoration: none;
-      border: 1px solid rgba(197,215,255,.28);
-      color: var(--text);
-    }
-    .btn:hover { background: rgba(198,214,255,.16); }
-    h2 { margin-top: 1.8rem; color: var(--brand); }
-    p, ul { color: var(--text); }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; border-radius: 12px; padding: 9px 12px; text-decoration: none; border: 1px solid rgba(197,215,255,.28); color: var(--text); background: none; font: inherit; cursor: pointer; }
+    .btn:hover, .btn.active { background: rgba(198,214,255,.16); }
+    h2 { margin: 0 0 .4rem; color: var(--brand); font-size: 1.15rem; }
+    p, ul { color: var(--text); margin: .4rem 0 .8rem; }
+    li { margin-bottom: .3rem; }
     .card { background: var(--card); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; border: 1px solid rgba(197,215,255,.2); }
+    .meta { color: #fff; opacity: .9; }
     footer { margin-top: 3rem; font-size: 0.9rem; color: var(--muted); text-align: center; }
-    a { color: #d7e4ff; text-decoration: none; }
-    a:hover { color: #ffffff; text-decoration: underline; }
-
-    @media (max-width: 720px) {
-      header { flex-wrap: wrap; }
-      .top-actions { width: 100%; justify-content: flex-start; }
-      .left h1 { font-size: 18px; }
-    }
+    footer a { margin: 0 8px; }
+    a { color: #d7e4ff; text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: #ffffff; }
+    article[hidden] { display: none; }
+    @media (max-width: 720px) { header { flex-wrap: wrap; } .top-actions { width: 100%; } .left h1 { font-size: 18px; } }
   </style>
 </head>
 <body>
@@ -74,220 +41,217 @@
     <header>
       <div class="left">
         <img src="./akibo.png" alt="Akibo Logo" />
-        <h1 id="page-title"></h1>
+        <h1 id="page-title">Datenschutzerklärung</h1>
       </div>
       <div class="top-actions">
-        <a class="btn" href="./index.html" id="backLink"></a>
+        <button class="btn" data-lang="de" type="button">Deutsch</button>
+        <button class="btn" data-lang="en" type="button">English</button>
+        <a class="btn" href="./index.html" id="backLink">← Zurück</a>
       </div>
     </header>
 
-    <p id="date"></p>
+    <!-- ======================= DEUTSCH ======================= -->
+    <article lang="de" id="de">
+      <p class="meta">Stand: 23. Dezember 2026</p>
 
-    <section class="card">
-      <h2 id="usage-title"></h2>
-      <div id="usage-content"></div>
-    </section>
+      <section class="card">
+        <h2>1. Verantwortlicher</h2>
+        <p>Felix Manemann<br>Roseggerstraße 13<br>30178 Hannover<br>Deutschland<br>E-Mail: <a href="mailto:akibo.app@gmail.com">akibo.app@gmail.com</a></p>
+        <p>Bei Fragen zum Datenschutz erreichst du uns unter dieser Adresse. Einen Datenschutzbeauftragten müssen wir nicht benennen.</p>
+      </section>
 
-    <section class="card">
-      <h2 id="pricing-title"></h2>
-      <div id="pricing-content"></div>
-    </section>
+      <section class="card">
+        <h2>2. Überblick</h2>
+        <p>Akibo ist eine Lern-App. Wir verarbeiten nur die Daten, die für die App nötig sind oder für die du eingewilligt hast. Wir verkaufen keine Daten und geben deine Lerninhalte nicht für Werbung weiter.</p>
+      </section>
 
-    <section class="card">
-      <h2 id="availability-title"></h2>
-      <div id="availability-content"></div>
-    </section>
+      <section class="card">
+        <h2>3. Konto und Lerninhalte</h2>
+        <p><strong>Welche Daten:</strong> E-Mail-Adresse, Benutzername, Passwort (nur als Hash), optional Bildungsbereich und Profilangaben, deine Module, Fragen, Notizen, hochgeladene Bilder und Dokumente, Lernfortschritt, Energie-Stand und Spracheinstellung.</p>
+        <p><strong>Wozu:</strong> Bereitstellung der App und deines Kontos.</p>
+        <p><strong>Rechtsgrundlage:</strong> Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO).</p>
+        <p><strong>Wo:</strong> Appwrite Cloud, Rechenzentrum in Frankfurt am Main.</p>
+        <p><strong>Wie lange:</strong> Bis du dein Konto löschst. Dann löschen wir dein Konto, dein Profil, deine Module, Notizen, Dokumente und deinen Lernfortschritt. Sicherungskopien unseres Anbieters werden danach regelmäßig überschrieben.</p>
+        <p><strong>Ausnahme – Fragen in Kopien:</strong> Fragen und die dazugehörigen Bilder, die du erstellt hast, bleiben erhalten, soweit andere Nutzer sie über ein kopiertes öffentliches Modul weiter verwenden. Sie sind danach nicht mehr mit deinem Konto oder Benutzernamen verbunden. Fragen und Bilder, die in keiner Kopie mehr vorkommen, löschen wir regelmäßig automatisch. Rechtsgrundlage für das Aufbewahren: berechtigtes Interesse der anderen Nutzer, ihre kopierten Lernmodule weiter zu nutzen (Art. 6 Abs. 1 lit. f DSGVO). Möchtest du, dass auch diese Fragen entfernt werden, schreib uns an <a href="mailto:akibo.app@gmail.com">akibo.app@gmail.com</a>.</p>
+        <p><strong>Öffentliche Inhalte:</strong> Module, die du als öffentlich markierst, und dein öffentliches Profil (Benutzername, Bildungsbereich) können andere Nutzer sehen und kopieren. Deine E-Mail-Adresse ist nie öffentlich. Private Module sieht nur du.</p>
+        <p><strong>Teilen-Links:</strong> Wenn du einen Link zu einem Modul teilst, kann jeder mit diesem Link das Modul öffnen, auch wenn es privat ist. Teile einen Link daher nur mit Personen, die das Modul sehen dürfen.</p>
+      </section>
 
-    <section class="card">
-      <h2 id="privacy-title"></h2>
-      <div id="privacy-content"></div>
-    </section>
+      <section class="card">
+        <h2>4. Anmeldung mit Google</h2>
+        <p>Wenn du dich mit Google anmeldest, erhalten wir von Google deinen Namen und deine E-Mail-Adresse. Google erfährt, dass du dich bei Akibo anmeldest. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Zusätzlich gelten die Datenschutzbestimmungen von Google.</p>
+      </section>
 
-    <section class="card">
-      <h2 id="legal-title"></h2>
-      <div id="legal-content"></div>
-    </section>
+      <section class="card">
+        <h2>5. KI-Funktionen</h2>
+        <p>Nur wenn du eine KI-Funktion ausdrücklich startest (z. B. „Mit KI erstellen“), senden wir den von dir eingegebenen Text oder das Thema an unseren Server und von dort an OpenAI (OpenAI Ireland Ltd. / OpenAI, L.L.C., USA), um daraus Fragen zu erzeugen.</p>
+        <ul>
+          <li>Wir senden <strong>keine</strong> Kontodaten (keinen Namen, keine E-Mail, keine Nutzer-ID) an OpenAI, nur den Text und unsere Anweisung.</li>
+          <li>OpenAI verwendet Daten aus der API nach eigenen Angaben nicht zum Training und speichert sie bis zu 30 Tage zur Missbrauchserkennung.</li>
+          <li>Bitte gib in solche Texte keine sensiblen persönlichen Daten ein.</li>
+        </ul>
+        <p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Die Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework bzw. von Standardvertragsklauseln.</p>
+      </section>
 
-    <section class="card">
-      <h2 id="multilingual-title"></h2>
-      <div id="multilingual-content"></div>
-    </section>
+      <section class="card">
+        <h2>6. Dokumente (PDF)</h2>
+        <p>Hochgeladene PDFs werden in Appwrite (Frankfurt) gespeichert. Der Text wird auf einem eigenen Server in Deutschland ausgelesen. Danach wird die PDF-Datei gelöscht; der ausgelesene Text bleibt bei deinem Modul gespeichert, bis du es löschst. Erzeugst du daraus Fragen, gilt Abschnitt 5.</p>
+      </section>
 
-    <section class="card">
-      <h2 id="special-title"></h2>
-      <div id="special-content"></div>
-    </section>
+      <section class="card">
+        <h2>7. Anonyme Nutzungsstatistik (nur mit Einwilligung)</h2>
+        <p>Wenn du zustimmst, sendet die App anonyme Ereignisse (z. B. „Quiz beendet“, Bildschirmname, App-Version, Betriebssystem) mit einer zufälligen Installations-ID an unseren eigenen Appwrite-Server. Keine Namen, keine E-Mail-Adressen, keine Lerninhalte. Ohne Einwilligung werden keine Ereignisse gesendet. Wir werten diese Daten nur zusammengefasst aus (z. B. Anzahl aktiver Installationen pro Woche).</p>
+        <p>Rechtsgrundlage: Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), jederzeit im Profil widerrufbar. Bist du jünger als 16 Jahre, brauchst du dafür die Zustimmung deiner Eltern. Speicherdauer: 400 Tage, danach automatische Löschung.</p>
+      </section>
 
-    <footer id="footer"></footer>
+      <section class="card">
+        <h2>8. Server-Protokolle</h2>
+        <p>Beim Aufruf unseres Servers (api.qready-app.de, Hetzner Online GmbH, Deutschland) werden technisch IP-Adresse, Zeitpunkt und aufgerufene Adresse protokolliert, um Angriffe und Fehler zu erkennen. Unsere eigenen Anwendungsprotokolle enthalten keine personenbezogenen Daten. Rechtsgrundlage: berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Speicherdauer: 14 Tage.</p>
+      </section>
+
+      <section class="card">
+        <h2>9. E-Mails mit Bestätigungscodes</h2>
+        <p>Für die Bestätigung deiner E-Mail-Adresse und das Zurücksetzen des Passworts senden wir dir einen Code über Google Gmail (Google Ireland Ltd.). Der Code wird nur als Hash gespeichert und verfällt nach 10 Minuten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
+      </section>
+
+      <section class="card">
+        <h2>10. Werbung</h2>
+        <p>Die App zeigt Werbung über Google AdMob (Google Ireland Ltd.). Wir fordern ausschließlich nicht-personalisierte Anzeigen an; sie richten sich nach dem Kontext, nicht nach deinem Nutzungsverhalten. Google verarbeitet dabei technisch notwendige Daten wie IP-Adresse und Gerätekennung, um Anzeigen auszuliefern, Betrug zu verhindern und die Häufigkeit zu begrenzen. Rechtsgrundlage: berechtigtes Interesse an der Finanzierung der kostenlosen App (Art. 6 Abs. 1 lit. f DSGVO). Eine Zeit lang werbefrei nutzen kannst du die App, indem du eine Belohnungsanzeige ansiehst.</p>
+      </section>
+
+      <section class="card">
+        <h2>11. Erinnerungen</h2>
+        <p>Lern-Erinnerungen werden nur auf deinem Gerät geplant; dafür werden keine Daten an uns gesendet.</p>
+      </section>
+
+      <section class="card">
+        <h2>12. Deine Rechte</h2>
+        <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO) sowie auf Widerruf einer Einwilligung mit Wirkung für die Zukunft. Dein Konto kannst du direkt in der App im Profil löschen. Für alles andere, auch für eine Kopie deiner Daten, schreib uns an <a href="mailto:akibo.app@gmail.com">akibo.app@gmail.com</a>.</p>
+        <p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für den Datenschutz Niedersachsen (<a href="https://www.lfd.niedersachsen.de" rel="noopener">lfd.niedersachsen.de</a>).</p>
+      </section>
+
+      <section class="card">
+        <h2>13. Änderungen</h2>
+        <p>Wir passen diese Erklärung an, wenn sich die App ändert. Die aktuelle Fassung steht immer unter <a href="https://akibo.app/privacy.html">akibo.app/privacy.html</a>. Die Nutzungsbedingungen findest du unter <a href="./terms.html">akibo.app/terms.html</a>.</p>
+      </section>
+    </article>
+
+    <!-- ======================= ENGLISH ======================= -->
+    <article lang="en" id="en" hidden>
+      <p class="meta">Effective: 23 December 2026. If in doubt, the German version applies.</p>
+
+      <section class="card">
+        <h2>1. Controller</h2>
+        <p>Felix Manemann<br>Roseggerstraße 13<br>30178 Hannover<br>Germany<br>Email: <a href="mailto:akibo.app@gmail.com">akibo.app@gmail.com</a></p>
+        <p>You can reach us at this address with any privacy questions. We are not required to appoint a data protection officer.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Overview</h2>
+        <p>Akibo is a learning app. We only process data that the app needs or that you have consented to. We do not sell data and we do not pass on your learning content for advertising.</p>
+      </section>
+
+      <section class="card">
+        <h2>3. Account and learning content</h2>
+        <p><strong>What data:</strong> email address, username, password (hash only), optionally your field of education and profile details, your modules, questions, notes, uploaded images and documents, learning progress, energy balance and language setting.</p>
+        <p><strong>Purpose:</strong> providing the app and your account.</p>
+        <p><strong>Legal basis:</strong> performance of a contract (Art. 6(1)(b) GDPR).</p>
+        <p><strong>Where:</strong> Appwrite Cloud, data centre in Frankfurt am Main, Germany.</p>
+        <p><strong>How long:</strong> until you delete your account. We then delete your account, profile, modules, notes, documents and learning progress. Backups at our provider are overwritten regularly afterwards.</p>
+        <p><strong>Exception – questions in copies:</strong> questions you created, and their images, are kept as long as other users still use them through a copied public module. They are then no longer linked to your account or username. Questions and images that no longer appear in any copy are deleted automatically on a regular basis. Legal basis for keeping them: the legitimate interest of other users in continuing to use their copied modules (Art. 6(1)(f) GDPR). If you want these questions removed as well, write to <a href="mailto:akibo.app@gmail.com">akibo.app@gmail.com</a>.</p>
+        <p><strong>Public content:</strong> modules you mark as public and your public profile (username, field of education) can be seen and copied by other users. Your email address is never public. Only you can see private modules.</p>
+        <p><strong>Share links:</strong> if you share a link to a module, anyone with that link can open the module, even if it is private. Only share a link with people who may see the module.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Sign in with Google</h2>
+        <p>If you sign in with Google, we receive your name and email address from Google. Google learns that you sign in to Akibo. Legal basis: Art. 6(1)(b) GDPR. Google's privacy policy also applies.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. AI features</h2>
+        <p>Only when you explicitly start an AI feature (e.g. "Create with AI") do we send the text or topic you entered to our server and from there to OpenAI (OpenAI Ireland Ltd. / OpenAI, L.L.C., USA) to generate questions.</p>
+        <ul>
+          <li>We send <strong>no</strong> account data (no name, no email, no user ID) to OpenAI, only the text and our instruction.</li>
+          <li>According to OpenAI, API data is not used for training and is stored for up to 30 days for abuse detection.</li>
+          <li>Please do not enter sensitive personal data into such texts.</li>
+        </ul>
+        <p>Legal basis: Art. 6(1)(b) GDPR. Transfers to the USA are based on the EU-US Data Privacy Framework or standard contractual clauses.</p>
+      </section>
+
+      <section class="card">
+        <h2>6. Documents (PDF)</h2>
+        <p>Uploaded PDFs are stored in Appwrite (Frankfurt). The text is extracted on our own server in Germany. The PDF file is then deleted; the extracted text stays with your module until you delete it. If you generate questions from it, section 5 applies.</p>
+      </section>
+
+      <section class="card">
+        <h2>7. Anonymous usage statistics (consent only)</h2>
+        <p>If you agree, the app sends anonymous events (e.g. "quiz finished", screen name, app version, operating system) with a random installation ID to our own Appwrite server. No names, no email addresses, no learning content. Without consent, no events are sent. We only evaluate this data in aggregate (e.g. number of active installations per week).</p>
+        <p>Legal basis: consent (Art. 6(1)(a) GDPR), which you can withdraw at any time in your profile. If you are under 16, you need your parents' consent. Retention: 400 days, then automatic deletion.</p>
+      </section>
+
+      <section class="card">
+        <h2>8. Server logs</h2>
+        <p>When our server (api.qready-app.de, Hetzner Online GmbH, Germany) is called, the IP address, time and requested address are logged to detect attacks and errors. Our own application logs contain no personal data. Legal basis: legitimate interest (Art. 6(1)(f) GDPR). Retention: 14 days.</p>
+      </section>
+
+      <section class="card">
+        <h2>9. Emails with confirmation codes</h2>
+        <p>To confirm your email address and reset your password, we send you a code via Google Gmail (Google Ireland Ltd.). The code is stored only as a hash and expires after 10 minutes. Legal basis: Art. 6(1)(b) GDPR.</p>
+      </section>
+
+      <section class="card">
+        <h2>10. Advertising</h2>
+        <p>The app shows ads via Google AdMob (Google Ireland Ltd.). We only request non-personalised ads; they are based on context, not on your behaviour. Google processes technically necessary data such as IP address and device identifier to deliver ads, prevent fraud and limit frequency. Legal basis: legitimate interest in financing the free app (Art. 6(1)(f) GDPR). You can use the app ad-free for a while by watching a rewarded ad.</p>
+      </section>
+
+      <section class="card">
+        <h2>11. Reminders</h2>
+        <p>Study reminders are scheduled on your device only; no data is sent to us for this.</p>
+      </section>
+
+      <section class="card">
+        <h2>12. Your rights</h2>
+        <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR), and the right to withdraw consent with effect for the future. You can delete your account directly in the app under Profile. For everything else, including a copy of your data, write to <a href="mailto:akibo.app@gmail.com">akibo.app@gmail.com</a>.</p>
+        <p>You can lodge a complaint with a data protection supervisory authority, for example the Data Protection Commissioner of Lower Saxony (<a href="https://www.lfd.niedersachsen.de" rel="noopener">lfd.niedersachsen.de</a>).</p>
+      </section>
+
+      <section class="card">
+        <h2>13. Changes</h2>
+        <p>We update this policy when the app changes. The current version is always available at <a href="https://akibo.app/privacy.html">akibo.app/privacy.html</a>. The terms of use are at <a href="./terms.html">akibo.app/terms.html</a>.</p>
+      </section>
+    </article>
+
+    <footer>
+      <a href="./impressum.html">Impressum / Imprint</a>
+      <a href="./terms.html">AGB / Terms</a>
+      <a href="./privacy.html">Datenschutz / Privacy</a>
+      <div>© 2026 Akibo</div>
+    </footer>
   </div>
 
   <script>
-    const texts = {
-      de: {
-        pageTitle: "AGB & Datenschutz – Neue App",
-        date: "Stand: September 2025",
-        usageTitle: "Nutzung & Rechte",
-        usageContent: `
-          <strong>Für wen gelten die AGB?</strong><br>
-          Gilt für alle registrierten Nutzer:innen der App.<br><br>
-          <strong>Registrierung:</strong><br>
-          Registrierung erfolgt über E-Mail-Anbieter. Angabe des Bildungsbereichs optional, dient zur Personalisierung der Module.<br><br>
-          <strong>Nutzungsrechte:</strong><br>
-          Private Module sind nur für den Nutzer sichtbar. Öffentliche Module können kopiert werden, wobei die Urheberrechte beachtet werden müssen.<br><br>
-          <strong>Verbotene Nutzung:</strong><br>
-          Reverse Engineering, automatisiertes Erstellen oder Kopieren von UI-Elementen ist untersagt.
-        `,
-        pricingTitle: "Preise & Käufe",
-        pricingContent: `
-          <strong>Kosten:</strong><br>
-          Die App ist grundsätzlich kostenlos. Optionale In-App-Käufe (Chips) verfügbar.<br><br>
-          <strong>Zahlungen:</strong><br>
-          Zahlung über Google Pay und Apple Pay. Chips können gegen Energie getauscht werden.<br><br>
-          <strong>Widerruf:</strong><br>
-          Kein Rückgaberecht für bereits verbrauchte Energie. Kein Abo-Modell.<br><br>
-          <strong>Zahlungsverzug:</strong><br>
-          Bei Zahlungsproblemen kann der Account bis zur Klärung gesperrt werden.
-        `,
-        availabilityTitle: "Verfügbarkeit & Support",
-        availabilityContent: `
-          <strong>Bereitstellung:</strong><br>
-          Keine garantierte Mindestverfügbarkeit. Ziel ist dauerhafte Verfügbarkeit.<br><br>
-          <strong>Support & Updates:</strong><br>
-          Support via E-Mail oder Kontaktformular. Regelmäßige Updates geplant.<br><br>
-          <strong>Haftung:</strong><br>
-          Keine Haftung für Datenverlust oder App-Abstürze. Exportfunktion für Datensicherung vorhanden.
-        `,
-        privacyTitle: "Datenschutz",
-        privacyContent: `
-          <strong>Erhobene Daten:</strong><br>
-          Registrierungsdaten, Lernverhalten, genutzte Features, letzte Anmeldung, Herkunftsland, Sprache etc.<br><br>
-          <strong>Verwendungszwecke:</strong><br>
-          Personalisierung, Funktionsgewährleistung, Weiterentwicklung der Plattform.<br><br>
-          <strong>Rechte der Nutzer:innen:</strong><br>
-          Recht auf Auskunft, Berichtigung, Löschung, Datenportabilität. Accountlöschung und Datenexport möglich.
-        `,
-        legalTitle: "Rechtliches",
-        legalContent: `
-          <strong>Geltendes Recht:</strong><br>
-          Es gilt deutsches Recht. Gerichtsstand ist der Sitz des Unternehmens.<br><br>
-          <strong>AGB-Änderungen:</strong><br>
-          Änderungen werden per App oder E-Mail bekanntgegeben.<br><br>
-          <strong>Salvatorische Klausel:</strong><br>
-          Sollten einzelne Bestimmungen unwirksam sein, bleibt der Rest der AGB gültig.
-        `,
-        multilingualTitle: "Mehrsprachigkeit",
-        multilingualContent: `
-          <strong>Rechtlich gültige Sprache:</strong><br>
-          Im Zweifel gilt die deutsche Fassung.<br><br>
-          <strong>Sprachliche Benachrichtigungen:</strong><br>
-          AGB-Änderungen werden in allen unterstützten Sprachen angezeigt.
-        `,
-        specialTitle: "Besonderheiten",
-        specialContent: `
-          <strong>Community-Funktionen:</strong><br>
-          Module können kopiert, erstellt und gemeldet werden. Nutzer müssen die Community-Regeln beachten.<br><br>
-          <strong>KI-Funktionen:</strong><br>
-          KI wird verwendet, wenn der Nutzer dies explizit auswählt (z. B. 'Mit KI erstellen'). Alle KI-Nutzungen werden transparent angezeigt.
-        `,
-        back: "← Zurück zum Support",
-        footer: "© 2025 Neue App – Alle Rechte vorbehalten."
-      },
-      en: {
-        pageTitle: "Terms & Privacy – New App",
-        date: "Effective: September 2025",
-        usageTitle: "Usage & Rights",
-        usageContent: `
-          <strong>Applicable For:</strong><br>
-          Applies to all registered users of the app.<br><br>
-          <strong>Registration:</strong><br>
-          Registration via email provider. Providing educational field is optional, used for module personalization.<br><br>
-          <strong>Usage Rights:</strong><br>
-          Private modules are visible only to the user. Public modules can be copied, respecting copyright.<br><br>
-          <strong>Prohibited Usage:</strong><br>
-          No reverse engineering, automated creation, or copying of UI elements.
-        `,
-        pricingTitle: "Pricing & Purchases",
-        pricingContent: `
-          <strong>Costs:</strong><br>
-          The app is generally free. Optional in-app purchases (Chips) are available.<br><br>
-          <strong>Payments:</strong><br>
-          Payment via Google Pay and Apple Pay. Chips can be exchanged for energy.<br><br>
-          <strong>Cancellation:</strong><br>
-          No return rights for already used energy. No subscription model.<br><br>
-          <strong>Late Payment:</strong><br>
-          Account may be suspended in case of payment issues until resolved.
-        `,
-        availabilityTitle: "Availability & Support",
-        availabilityContent: `
-          <strong>Provision:</strong><br>
-          No guaranteed minimum availability. Aim is continuous availability.<br><br>
-          <strong>Support & Updates:</strong><br>
-          Support via email or contact form. Regular updates planned.<br><br>
-          <strong>Liability:</strong><br>
-          No liability for data loss or app crashes. Export function available.
-        `,
-        privacyTitle: "Privacy",
-        privacyContent: `
-          <strong>Collected Data:</strong><br>
-          Registration data, learning behavior, used features, last login, country, language, etc.<br><br>
-          <strong>Purpose:</strong><br>
-          Personalization, functionality assurance, platform development.<br><br>
-          <strong>User Rights:</strong><br>
-          Right to access, correction, deletion, data portability. Account deletion and data export possible.
-        `,
-        legalTitle: "Legal",
-        legalContent: `
-          <strong>Applicable Law:</strong><br>
-          German law applies. Court of jurisdiction is the company’s registered office.<br><br>
-          <strong>Terms Changes:</strong><br>
-          Changes are announced via app or email.<br><br>
-          <strong>Severability:</strong><br>
-          If individual provisions are invalid, the rest of the terms remain valid.
-        `,
-        multilingualTitle: "Multilingual",
-        multilingualContent: `
-          <strong>Legally Binding Language:</strong><br>
-          In case of doubt, the German version prevails.<br><br>
-          <strong>Language Notifications:</strong><br>
-          Term changes are shown in all supported languages.
-        `,
-        specialTitle: "Special Features",
-        specialContent: `
-          <strong>Community Features:</strong><br>
-          Modules can be copied, created, and reported. Users must follow community rules.<br><br>
-          <strong>AI Features:</strong><br>
-          AI is used only if explicitly selected by the user (e.g., 'Create with AI'). All AI usage is transparent.
-        `,
-        back: "← Back to support",
-        footer: "© 2025 New App – All rights reserved."
-      }
+    var labels = {
+      de: { title: "Datenschutzerklärung", back: "← Zurück", doc: "Datenschutzerklärung – Akibo" },
+      en: { title: "Privacy Policy", back: "← Back", doc: "Privacy Policy – Akibo" }
     };
-
-    let currentLang = 'en';
-
-    function updateTexts() {
-      const t = texts[currentLang];
-      document.getElementById('page-title').textContent = t.pageTitle;
-      document.getElementById('date').textContent = t.date;
-      document.getElementById('usage-title').textContent = t.usageTitle;
-      document.getElementById('usage-content').innerHTML = t.usageContent;
-      document.getElementById('pricing-title').textContent = t.pricingTitle;
-      document.getElementById('pricing-content').innerHTML = t.pricingContent;
-      document.getElementById('availability-title').textContent = t.availabilityTitle;
-      document.getElementById('availability-content').innerHTML = t.availabilityContent;
-      document.getElementById('privacy-title').textContent = t.privacyTitle;
-      document.getElementById('privacy-content').innerHTML = t.privacyContent;
-      document.getElementById('legal-title').textContent = t.legalTitle;
-      document.getElementById('legal-content').innerHTML = t.legalContent;
-      document.getElementById('multilingual-title').textContent = t.multilingualTitle;
-      document.getElementById('multilingual-content').innerHTML = t.multilingualContent;
-      document.getElementById('special-title').textContent = t.specialTitle;
-      document.getElementById('special-content').innerHTML = t.specialContent;
-      document.getElementById('backLink').textContent = t.back;
-      document.getElementById('footer').textContent = t.footer;
+    function setLang(lang) {
+      if (!labels[lang]) lang = "de";
+      document.getElementById("de").hidden = lang !== "de";
+      document.getElementById("en").hidden = lang !== "en";
+      document.documentElement.lang = lang;
+      document.getElementById("page-title").textContent = labels[lang].title;
+      document.getElementById("backLink").textContent = labels[lang].back;
+      document.title = labels[lang].doc;
+      document.querySelectorAll("[data-lang]").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+      });
     }
-
-    updateTexts();
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    });
+    var q = new URLSearchParams(location.search).get("lang");
+    setLang(q || ((navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en"));
   </script>
 </body>
 </html>

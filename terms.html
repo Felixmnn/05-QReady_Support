@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <title>AGB – Akibo</title>
+  <style>
+    :root {
+      --card: linear-gradient(160deg, #0b2d66, #0a1f47);
+      --muted: #c6d6ff;
+      --text: #eef4ff;
+      --brand: #95aaff;
+      --radius: 14px;
+      --shadow: 0 20px 45px rgba(0,0,0,.35);
+    }
+    body { margin: 0; font-family: system-ui, sans-serif; background: linear-gradient(135deg, #95aaff, #0b7cb5); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 0 8px; position: sticky; top: 0; backdrop-filter: blur(8px); }
+    .left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .left img { height: 34px; width: 34px; border-radius: 8px; }
+    .left h1 { margin: 0; font-size: 20px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; border-radius: 12px; padding: 9px 12px; text-decoration: none; border: 1px solid rgba(197,215,255,.28); color: var(--text); background: none; font: inherit; cursor: pointer; }
+    .btn:hover, .btn.active { background: rgba(198,214,255,.16); }
+    h2 { margin: 0 0 .4rem; color: var(--brand); font-size: 1.15rem; }
+    p, ul { color: var(--text); margin: .4rem 0 .8rem; }
+    li { margin-bottom: .3rem; }
+    .card { background: var(--card); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; border: 1px solid rgba(197,215,255,.2); }
+    .meta { color: #fff; opacity: .9; }
+    footer { margin-top: 3rem; font-size: 0.9rem; color: var(--muted); text-align: center; }
+    footer a { margin: 0 8px; }
+    a { color: #d7e4ff; text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: #ffffff; }
+    article[hidden] { display: none; }
+    @media (max-width: 720px) { header { flex-wrap: wrap; } .top-actions { width: 100%; } .left h1 { font-size: 18px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="left">
+        <img src="./akibo.png" alt="Akibo Logo" />
+        <h1 id="page-title">Allgemeine Geschäftsbedingungen</h1>
+      </div>
+      <div class="top-actions">
+        <button class="btn" data-lang="de" type="button">Deutsch</button>
+        <button class="btn" data-lang="en" type="button">English</button>
+        <a class="btn" href="./index.html" id="backLink">← Zurück</a>
+      </div>
+    </header>
+
+    <!-- ======================= DEUTSCH ======================= -->
+    <article lang="de" id="de">
+      <p class="meta">Stand: 23. Dezember 2026</p>
+
+      <section class="card">
+        <h2>1. Geltungsbereich und Anbieter</h2>
+        <p>Diese Bedingungen gelten für die Nutzung der App Akibo. Anbieter ist Felix Manemann, Roseggerstraße 13, 30178 Hannover, E-Mail: <a href="mailto:akibo.app@gmail.com">akibo.app@gmail.com</a> (siehe <a href="./impressum.html">Impressum</a>). Wie wir mit deinen Daten umgehen, steht in der <a href="./privacy.html">Datenschutzerklärung</a>.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Mindestalter und Konto</h2>
+        <p>Du kannst Akibo ab 16 Jahren nutzen. Bist du jünger, brauchst du die Zustimmung deiner Eltern oder anderer Erziehungsberechtigter.</p>
+        <p>Für ein Konto brauchst du eine E-Mail-Adresse oder ein Google-Konto. Halte deine Zugangsdaten geheim. Die Angabe deines Bildungsbereichs ist freiwillig und dient dazu, passende Module vorzuschlagen.</p>
+      </section>
+
+      <section class="card">
+        <h2>3. Leistungen und Kosten</h2>
+        <p>Akibo ist kostenlos. Derzeit gibt es keine In-App-Käufe. Sollten später kostenpflichtige Angebote dazukommen, erklären wir Preis und Bedingungen vor dem Kauf gesondert.</p>
+        <p><strong>Energie:</strong> Für KI-Funktionen brauchst du Energie. Sie lädt sich mit der Zeit von selbst wieder auf. Zusätzliche Energie kannst du über Belohnungsanzeigen oder Aktionscodes erhalten. Energie hat keinen Geldwert, kann nicht ausgezahlt und nicht auf andere Konten übertragen werden.</p>
+        <p><strong>Aktionscodes</strong> gelten nur im angegebenen Zeitraum und nur einmal pro Konto, soweit nichts anderes angegeben ist.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Werbung</h2>
+        <p>Akibo finanziert sich durch Werbung über Google AdMob. Wir fordern nur nicht-personalisierte Anzeigen an; sie richten sich nach dem Kontext, nicht nach deinem Verhalten. Indem du eine Belohnungsanzeige ansiehst, kannst du Akibo eine Zeit lang werbefrei nutzen oder Energie erhalten. Einzelheiten stehen in der <a href="./privacy.html">Datenschutzerklärung</a> (Abschnitt 10).</p>
+      </section>
+
+      <section class="card">
+        <h2>5. Deine Inhalte</h2>
+        <p>Für Module, Fragen, Notizen, Bilder und Dokumente, die du anlegst oder hochlädst, bist du selbst verantwortlich. Lade nur Inhalte hoch, an denen du die nötigen Rechte hast, und keine rechtswidrigen Inhalte.</p>
+        <p><strong>Private Module</strong> siehst nur du.</p>
+        <p><strong>Öffentliche Module</strong> können andere Nutzer ansehen und kopieren. Mit dem Veröffentlichen erlaubst du anderen Nutzern, das Modul in Akibo unentgeltlich anzusehen, zu kopieren und für ihr eigenes Lernen zu nutzen. Kopien bleiben bestehen, auch wenn du dein Modul oder dein Konto später löschst.</p>
+        <p><strong>Teilen-Links:</strong> Ein geteilter Link gilt als Freigabe. Jeder, der den Link hat, kann das Modul öffnen, auch wenn es privat ist. Teile einen Link daher nur, wenn das gewollt ist.</p>
+        <p>Inhalte, die gegen diese Bedingungen oder geltendes Recht verstoßen, können gemeldet werden. Wir können solche Inhalte entfernen.</p>
+      </section>
+
+      <section class="card">
+        <h2>6. KI-Funktionen</h2>
+        <p>KI wird nur verwendet, wenn du eine KI-Funktion ausdrücklich startest (z. B. „Mit KI erstellen“). Von der KI erzeugte Fragen und Antworten können fehlerhaft sein. Prüfe sie bitte, bevor du dich beim Lernen darauf verlässt. Gib keine sensiblen persönlichen Daten in KI-Texte ein.</p>
+      </section>
+
+      <section class="card">
+        <h2>7. Nicht erlaubt</h2>
+        <ul>
+          <li>Reverse Engineering der App oder unserer Schnittstellen,</li>
+          <li>automatisierte Zugriffe, massenhaftes Anlegen oder Kopieren von Inhalten,</li>
+          <li>das Umgehen von Energie-, Werbe- oder Sicherheitsmechanismen,</li>
+          <li>Inhalte, die andere beleidigen, bedrohen oder ihre Rechte verletzen.</li>
+        </ul>
+        <p>Bei schweren oder wiederholten Verstößen können wir ein Konto sperren oder löschen.</p>
+      </section>
+
+      <section class="card">
+        <h2>8. Verfügbarkeit und Haftung</h2>
+        <p>Wir bemühen uns, Akibo dauerhaft verfügbar zu halten, können aber keine ununterbrochene Verfügbarkeit garantieren. Funktionen können sich mit Updates ändern.</p>
+        <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei leichter Fahrlässigkeit haften wir nur für die Verletzung wesentlicher Pflichten, begrenzt auf den vorhersehbaren, typischen Schaden. Bitte sichere Inhalte, die dir wichtig sind, auch selbst.</p>
+      </section>
+
+      <section class="card">
+        <h2>9. Konto löschen</h2>
+        <p>Du kannst dein Konto jederzeit im Profil löschen. Was dabei gelöscht wird und was in Kopien anderer Nutzer erhalten bleibt, steht in der <a href="./privacy.html">Datenschutzerklärung</a> (Abschnitt 3).</p>
+      </section>
+
+      <section class="card">
+        <h2>10. Änderungen</h2>
+        <p>Wir können diese Bedingungen anpassen, wenn sich die App oder die Rechtslage ändert. Wesentliche Änderungen kündigen wir in der App an. Die aktuelle Fassung steht immer unter <a href="https://akibo.app/terms.html">akibo.app/terms.html</a>.</p>
+      </section>
+
+      <section class="card">
+        <h2>11. Schlussbestimmungen</h2>
+        <p>Es gilt deutsches Recht. Bist du Verbraucher mit gewöhnlichem Aufenthalt in einem anderen EU-Staat, bleiben dir die zwingenden Schutzvorschriften dieses Staates erhalten.</p>
+        <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+        <p>Sollten einzelne Bestimmungen unwirksam sein, bleiben die übrigen wirksam. Im Zweifel gilt die deutsche Fassung.</p>
+      </section>
+    </article>
+
+    <article lang="en" id="en" hidden>
+      <p class="meta">Effective: 23 December 2026. If in doubt, the German version applies.</p>
+
+      <section class="card">
+        <h2>1. Scope and provider</h2>
+        <p>These terms apply to the use of the Akibo app. The provider is Felix Manemann, Roseggerstraße 13, 30178 Hannover, Germany, email: <a href="mailto:akibo.app@gmail.com">akibo.app@gmail.com</a> (see <a href="./impressum.html">Imprint</a>). How we handle your data is described in the <a href="./privacy.html">Privacy Policy</a>.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Minimum age and account</h2>
+        <p>You can use Akibo from the age of 16. If you are younger, you need the consent of your parents or other legal guardians.</p>
+        <p>You need an email address or a Google account to create an account. Keep your login details secret. Providing your field of education is optional and helps us suggest suitable modules.</p>
+      </section>
+
+      <section class="card">
+        <h2>3. Services and costs</h2>
+        <p>Akibo is free. There are currently no in-app purchases. If paid offers are added later, we will explain price and conditions separately before purchase.</p>
+        <p><strong>Energy:</strong> AI features need energy. It recharges by itself over time. You can get extra energy through rewarded ads or promo codes. Energy has no monetary value, cannot be paid out and cannot be transferred to other accounts.</p>
+        <p><strong>Promo codes</strong> are valid only during the stated period and once per account, unless stated otherwise.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Advertising</h2>
+        <p>Akibo is financed by ads via Google AdMob. We only request non-personalised ads; they are based on context, not on your behaviour. By watching a rewarded ad you can use Akibo ad-free for a while or receive energy. Details are in the <a href="./privacy.html">Privacy Policy</a> (section 10).</p>
+      </section>
+
+      <section class="card">
+        <h2>5. Your content</h2>
+        <p>You are responsible for the modules, questions, notes, images and documents you create or upload. Only upload content you have the necessary rights to, and no unlawful content.</p>
+        <p><strong>Private modules</strong> are visible only to you.</p>
+        <p><strong>Public modules</strong> can be viewed and copied by other users. By publishing, you allow other users to view, copy and use the module in Akibo free of charge for their own learning. Copies remain even if you later delete your module or account.</p>
+        <p><strong>Share links:</strong> a shared link counts as permission. Anyone who has the link can open the module, even if it is private. Only share a link if you want that.</p>
+        <p>Content that violates these terms or applicable law can be reported. We may remove such content.</p>
+      </section>
+
+      <section class="card">
+        <h2>6. AI features</h2>
+        <p>AI is only used when you explicitly start an AI feature (e.g. "Create with AI"). Questions and answers generated by AI can be wrong. Please check them before relying on them. Do not enter sensitive personal data into AI texts.</p>
+      </section>
+
+      <section class="card">
+        <h2>7. Not allowed</h2>
+        <ul>
+          <li>reverse engineering the app or our interfaces,</li>
+          <li>automated access, mass creation or copying of content,</li>
+          <li>circumventing energy, advertising or security mechanisms,</li>
+          <li>content that insults or threatens others or violates their rights.</li>
+        </ul>
+        <p>In case of serious or repeated violations we may suspend or delete an account.</p>
+      </section>
+
+      <section class="card">
+        <h2>8. Availability and liability</h2>
+        <p>We aim to keep Akibo available at all times but cannot guarantee uninterrupted availability. Features may change with updates.</p>
+        <p>We are liable without limitation for intent and gross negligence and for injury to life, body or health. For slight negligence we are only liable for breach of essential obligations, limited to the foreseeable, typical damage. Please also back up content that is important to you.</p>
+      </section>
+
+      <section class="card">
+        <h2>9. Deleting your account</h2>
+        <p>You can delete your account at any time under Profile. What is deleted and what remains in other users' copies is described in the <a href="./privacy.html">Privacy Policy</a> (section 3).</p>
+      </section>
+
+      <section class="card">
+        <h2>10. Changes</h2>
+        <p>We may update these terms if the app or the law changes. We will announce significant changes in the app. The current version is always available at <a href="https://akibo.app/terms.html">akibo.app/terms.html</a>.</p>
+      </section>
+
+      <section class="card">
+        <h2>11. Final provisions</h2>
+        <p>German law applies. If you are a consumer habitually resident in another EU country, the mandatory consumer protection rules of that country continue to apply.</p>
+        <p>We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.</p>
+        <p>If individual provisions are invalid, the remaining provisions stay valid. If in doubt, the German version applies.</p>
+      </section>
+    </article>
+
+    <footer>
+      <a href="./impressum.html">Impressum / Imprint</a>
+      <a href="./terms.html">AGB / Terms</a>
+      <a href="./privacy.html">Datenschutz / Privacy</a>
+      <div>© 2026 Akibo</div>
+    </footer>
+  </div>
+
+  <script>
+    var labels = {
+      de: { title: "Allgemeine Geschäftsbedingungen", back: "← Zurück", doc: "AGB – Akibo" },
+      en: { title: "Terms of Use", back: "← Back", doc: "Terms of Use – Akibo" }
+    };
+    function setLang(lang) {
+      if (!labels[lang]) lang = "de";
+      document.getElementById("de").hidden = lang !== "de";
+      document.getElementById("en").hidden = lang !== "en";
+      document.documentElement.lang = lang;
+      document.getElementById("page-title").textContent = labels[lang].title;
+      document.getElementById("backLink").textContent = labels[lang].back;
+      document.title = labels[lang].doc;
+      document.querySelectorAll("[data-lang]").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+      });
+    }
+    document.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    });
+    var q = new URLSearchParams(location.search).get("lang");
+    setLang(q || ((navigator.language || "de").toLowerCase().indexOf("de") === 0 ? "de" : "en"));
+  </script>
+</body>
+</html>
