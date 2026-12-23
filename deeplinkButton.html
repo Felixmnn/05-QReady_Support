@@ -3,162 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
   <link rel="icon" type="image/png" href="/favicon.png">
-  <title>Akibo Deeplink Redirect</title>
-
-  <script>
-    window.onload = function () {
-      const appleStoreUrl = "https://apps.apple.com/us/app/qready/id6747379667";
-      
-      // Direkt zum Apple App Store weiterleiten
-      window.location.href = appleStoreUrl;
-    };
-  </script>
-
+  <title>Akibo: Geteiltes Modul öffnen</title>
   <style>
-    :root {
-      --bg: #f7f8fb;
-      --card: linear-gradient(160deg, #0b2d66, #0a1f47);
-      --muted: #c6d6ff;
-      --text: #eef4ff;
-      --brand: #95aaff;
-      --radius: 14px;
-      --shadow: 0 20px 45px rgba(0,0,0,.35);
-    }
-
     body {
       margin: 0;
-      font-family: system-ui, sans-serif;
-      background: linear-gradient(135deg, #95aaff, #0b7cb5);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 24px;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 0;
-      position: sticky;
-      top: 0;
-      backdrop-filter: blur(8px);
-    }
-
-    h1 {
-      color: var(--brand);
-      margin-bottom: 18px;
-      text-align: center;
-    }
-
-    p {
-      color: var(--text);
-      text-align: center;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 30px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(197,215,255,.2);
-      margin-top: 40px;
-      text-align: center;
-    }
-
-    button {
-      padding: 14px 28px;
-      font-size: 16px;
-      border: none;
-      border-radius: 10px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: linear-gradient(135deg, #95aaff, #0b7cb5);
       color: #eef4ff;
-      cursor: pointer;
-      margin-top: 20px;
-    }
-
-    button:hover {
-      filter: brightness(1.08);
-    }
-
-    .fallback {
-      display: none;
-      margin-top: 28px;
-      padding-top: 22px;
-      border-top: 1px solid rgba(229, 231, 235, 0.2);
-    }
-
-    .stores {
+      min-height: 100vh;
       display: grid;
-      grid-template-columns: repeat(2, minmax(150px, 1fr));
-      gap: 20px;
-      margin-top: 14px;
+      place-items: center;
+      padding: 20px;
+      box-sizing: border-box;
     }
-
-    .store-card {
-      background: linear-gradient(160deg, #123a7c, #0d2757);
-      border-radius: 10px;
-      border: 1px solid rgba(197,215,255,.2);
-      padding: 14px;
+    .card {
+      width: min(460px, 100%);
+      background: linear-gradient(160deg, #0b2d66, #0a1f47);
+      border-radius: 20px;
+      padding: 32px 24px;
       text-align: center;
+      box-shadow: 0 18px 36px rgba(18, 33, 58, 0.18);
+      box-sizing: border-box;
     }
-
-    .store-card img {
-      width: 64px;
-      height: 64px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 10px;
+    .app-logo { width: 88px; height: 88px; border-radius: 20px; object-fit: contain; margin-bottom: 16px; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    p { margin: 0; color: #c6d6ff; font-size: 15px; line-height: 1.5; }
+    .actions { margin-top: 22px; display: grid; gap: 12px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      border-radius: 14px; padding: 15px; text-decoration: none; font-weight: 700;
+      color: #fff; background: #111832; border: 1px solid rgba(197, 215, 255, 0.25);
     }
-
-    .store-card a {
-      color: #d7e4ff;
-      text-decoration: none;
-      font-weight: 600;
+    .btn-primary { background: #8b9cf5; color: #0b1026; border: none; }
+    .store-icon { width: 26px; height: 26px; object-fit: contain; }
+    .hint {
+      margin-top: 16px; padding: 12px; border-radius: 12px;
+      background: rgba(255,255,255,0.08); font-size: 13px; color: #fff; display: none;
     }
-
-    .store-card a:hover {
-      text-decoration: underline;
-    }
-
-    @media (max-width: 620px) {
-      .stores {
-        grid-template-columns: 1fr;
-      }
-    }
+    .error { color: #ffd2d2; }
   </style>
 </head>
-
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand"><h2>Akibo</h2></div>
-    </header>
+  <main class="card">
+    <img class="app-logo" src="./akibo.png" alt="Akibo Logo" />
+    <h1 id="title">Geteiltes Modul öffnen</h1>
+    <p id="subtitle">Akibo wird geöffnet. Falls nichts passiert, tippe auf „In Akibo öffnen“.</p>
 
-    <section class="card">
-      <h1>Weiterleitung läuft …</h1>
-      <p>Falls die automatische Weiterleitung nicht funktioniert hat:</p>
-      <button id="manualRedirectBtn">Manuell öffnen</button>
+    <div class="actions">
+      <a id="openAppBtn" class="btn btn-primary" href="node-ready://">In Akibo öffnen</a>
+      <a id="iosStoreBtn" class="btn" href="https://apps.apple.com/app/id6747379667">
+        <img class="store-icon" src="./appleStore.png" alt="" /> App Store
+      </a>
+      <a id="androidStoreBtn" class="btn" href="https://play.google.com/store/apps/details?id=com.felix08.nodeready">
+        <img class="store-icon" src="./googleStore.png" alt="" /> Google Play
+      </a>
+    </div>
 
-      <div id="fallbackSection" class="fallback">
-        <p>Falls die App nicht installiert ist, öffne den passenden Store:</p>
-        <div class="stores">
-          <div class="store-card">
-            <img src="./appleStore.png" alt="Apple App Store" />
-            <a id="appleStoreLink" href="https://apps.apple.com" target="_blank" rel="noopener noreferrer">Zum Apple App Store</a>
-          </div>
-          <div class="store-card">
-            <img src="./googleStore.png" alt="Google Play Store" />
-            <a id="googleStoreLink" href="https://play.google.com/store" target="_blank" rel="noopener noreferrer">Zum Google Play Store</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
+    <p id="storeHint" class="hint">Noch kein Akibo? Installiere die App, öffne danach diesen Link noch einmal. Das Modul wird dir dann in deiner Bibliothek angeboten.</p>
+    <p id="webviewHint" class="hint">Der Link öffnet sich gerade in einer In-App-Ansicht. Tippe oben rechts auf die drei Punkte und wähle „Im Browser öffnen“.</p>
+  </main>
+
+  <script>
+    (function () {
+      var PACKAGE = "com.felix08.nodeready";
+      var IOS_STORE = "https://apps.apple.com/app/id6747379667";
+      var PLAY_STORE = "https://play.google.com/store/apps/details?id=" + PACKAGE;
+
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+      var inWebView = /TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|; wv\)/i.test(ua);
+
+      // The app sends ?deeplink=node-ready://deeplink?moduleID=<id> (older links: ?moduleID=<id>).
+      // Only the module ID is taken over, and only our own app scheme is opened.
+      function readModuleId() {
+        var params = new URLSearchParams(window.location.search);
+        var id = params.get("moduleID") || params.get("moduleId");
+        var deeplink = params.get("deeplink");
+        if (!id && deeplink) {
+          var m = /[?&]moduleI[dD]=([^&#]+)/.exec(deeplink);
+          if (m) { try { id = decodeURIComponent(m[1]); } catch (e) { id = null; } }
+        }
+        return id && /^[A-Za-z0-9._-]{1,36}$/.test(id) ? id : null;
+      }
+
+      var moduleId = readModuleId();
+      var query = moduleId ? "?moduleID=" + encodeURIComponent(moduleId) : "";
+      // Root path: also understood by app versions before 1.5 (index screen reads moduleID).
+      var schemeUrl = "node-ready://" + query;
+      var androidIntent = "intent://" + query + "#Intent;scheme=node-ready;package=" + PACKAGE +
+        ";S.browser_fallback_url=" + encodeURIComponent(PLAY_STORE) + ";end";
+      var openUrl = isAndroid ? androidIntent : schemeUrl;
+
+      var openBtn = document.getElementById("openAppBtn");
+      openBtn.href = openUrl;
+      if (isIOS) document.getElementById("androidStoreBtn").style.display = "none";
+      if (isAndroid) document.getElementById("iosStoreBtn").style.display = "none";
+      if (!moduleId) {
+        document.getElementById("title").textContent = "Akibo öffnen";
+        document.getElementById("subtitle").innerHTML = '<span class="error">Der Link ist unvollständig.</span> Bitte die Person, die ihn geteilt hat, ihn noch einmal zu kopieren.';
+      }
+      if (inWebView) {
+        document.getElementById("webviewHint").style.display = "block";
+        return; // In-app browsers block app links; no automatic redirect.
+      }
+      if (!isIOS && !isAndroid) {
+        document.getElementById("subtitle").textContent = "Öffne diesen Link auf deinem Smartphone, auf dem Akibo installiert ist.";
+        return;
+      }
+
+      // Try to open the app once automatically. If the page is still visible after a moment,
+      // the app is probably not installed: show the store hint (no forced store redirect).
+      window.location.href = openUrl;
+      setTimeout(function () {
+        if (!document.hidden) document.getElementById("storeHint").style.display = "block";
+      }, 1600);
+    })();
+  </script>
 </body>
 </html>
